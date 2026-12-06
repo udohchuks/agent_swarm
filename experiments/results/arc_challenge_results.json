@@ -1,0 +1,71 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "task": "arc_challenge",
+  "samples": 20,
+  "latent_steps": 20,
+  "generate_bs": 5,
+  "token_reduction_vs_text_mas_pct": 79.2,
+  "speedup_vs_text_mas": 4.68,
+  "runs": [
+    {
+      "name": "baseline",
+      "samples": 20,
+      "correct": 14,
+      "accuracy": 0.7,
+      "total_output_tokens": 15775,
+      "avg_tokens_per_sample": 788.8,
+      "total_time_sec": 167.1,
+      "sec_per_sample": 8.35
+    },
+    {
+      "name": "text_mas (sequential)",
+      "samples": 20,
+      "correct": 17,
+      "accuracy": 0.85,
+      "total_output_tokens": 43242,
+      "avg_tokens_per_sample": 2162.1,
+      "total_time_sec": 732.8,
+      "sec_per_sample": 36.64
+    },
+    {
+      "name": "latent_mas (seq, k=20, W_a=ON)",
+      "samples": 20,
+      "correct": 17,
+      "accuracy": 0.85,
+      "total_output_tokens": 8976,
+      "avg_tokens_per_sample": 448.8,
+      "total_time_sec": 156.74,
+      "sec_per_sample": 7.84
+    },
+    {
+      "name": "latent_mas (hier, k=20, W_a=ON)",
+      "samples": 20,
+      "correct": 16,
+      "accuracy": 0.8,
+      "total_output_tokens": 7610,
+      "avg_tokens_per_sample": 380.5,
+      "total_time_sec": 125.74,
+      "sec_per_sample": 6.29
+    },
+    {
+      "name": "ablation: latent_mas (seq, k=0)",
+      "samples": 20,
+      "correct": 11,
+      "accuracy": 0.55,
+      "total_output_tokens": 15088,
+      "avg_tokens_per_sample": 754.4,
+      "total_time_sec": 170.21,
+      "sec_per_sample": 8.51
+    },
+    {
+      "name": "ablation: latent_mas (seq, k=20, W_a=OFF)",
+      "samples": 20,
+      "correct": 15,
+      "accuracy": 0.75,
+      "total_output_tokens": 9506,
+      "avg_tokens_per_sample": 475.3,
+      "total_time_sec": 177.01,
+      "sec_per_sample": 8.85
+    }
+  ]
+}
